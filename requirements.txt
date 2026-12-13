@@ -1,0 +1,20 @@
+# Verified with Python 3.10.12. Install numpy first, then the rest without build isolation
+# (PyRadiomics 3.0.1 is compiled from source on Python >= 3.8):
+#   pip install numpy==1.21.6 "setuptools<70" wheel
+#   pip install --no-build-isolation -r requirements.txt
+#
+# Radiomics stack: pinned to the versions used to compute the study's habitat features,
+# because K-means habitat labels and radiomic feature values are version-sensitive.
+numpy==1.21.6
+scipy==1.7.3
+scikit-learn==1.0.2
+PyWavelets==1.3.0
+SimpleITK==2.1.1.1
+pykwalify==1.8.0
+six>=1.16
+trimesh==3.21.7  # required by the PyRadiomics LBP3D filter
+pyradiomics==3.0.1
+# CNN inference. The CNNs were trained with PyTorch 2.4.0 / torchvision 0.19.0; the released
+# state_dicts are architecture-standard and inference was verified with these versions.
+torch==1.12.1
+torchvision==0.13.1

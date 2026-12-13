@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Model weights are distributed as GitHub release assets, not in the repository
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+
+# Imaging data and results: never commit patient data
+*.nii
+*.nii.gz
+*.dcm
+*.nrrd
+*.mha
+*.mhd
+outputs/
+demo/synthetic_case/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

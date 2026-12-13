@@ -1,0 +1,38 @@
+# PyRadiomics settings for the habitat radiomic features (PyRadiomics 3.0.1).
+#
+# Input images are already resampled to 1-mm isotropic voxels before extraction,
+# so resampledPixelSpacing is null. Gray levels are discretized with a fixed bin
+# width of 5 HU. Image types: original + 19 filtered images (LoG sigma 1, 2, 3 mm;
+# 8 wavelet sub-bands; 3 LBP3D maps; exponential; square; square root; logarithm;
+# gradient), giving 1,834 candidate features per region. The locked model uses 20 of
+# them (see models/locked_model_parameters.json); src/habitat_partitioning.py enables
+# only the image types and feature classes required for those 20 features.
+imageType:
+  Original: {}
+  LoG:
+    sigma: [1.0, 2.0, 3.0]
+  Wavelet: {}
+  LBP3D: {}
+  Exponential: {}
+  Square: {}
+  SquareRoot: {}
+  Logarithm: {}
+  Gradient: {}
+featureClass:
+  shape: null
+  firstorder: null
+  glcm: [Autocorrelation, JointAverage, ClusterProminence, ClusterShade, ClusterTendency, Contrast, Correlation, DifferenceAverage, DifferenceEntropy, DifferenceVariance, JointEnergy, JointEntropy, Imc1, Imc2, Idm, Idmn, Id, Idn, InverseVariance, MaximumProbability, SumEntropy, SumSquares]
+  glrlm: null
+  glszm: null
+  gldm: null
+  ngtdm: null
+setting:
+  normalize: false
+  resampledPixelSpacing: null
+  interpolator: sitkNearestNeighbor
+  padDistance: 10
+  correctMask: false
+  binWidth: 5
+  voxelArrayShift: 1000
+  minimumROIDimensions: 2
+  additionalInfo: true
